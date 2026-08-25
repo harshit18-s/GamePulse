@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# Large SQLite & raw uncompressed CSV files (>50MB)
+*.db
+*.sqlite3
+data/raw/ad_revenue.csv
+data/raw/events.csv
+data/processed/fact_ad_revenue.csv
+data/processed/fact_events.csv
+
+# IDE & OS files
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Temp task logs
+.system_generated/

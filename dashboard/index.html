@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamePulse — Power BI Executive Analytics Dashboard</title>
+    <!-- Google Fonts & Chart.js -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Power BI Ribbon Header -->
+    <header class="pbi-header">
+        <div class="pbi-brand">
+            <div class="pbi-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="12" width="4" height="9" rx="1" fill="#F2C811"/>
+                    <rect x="10" y="7" width="4" height="14" rx="1" fill="#F2C811"/>
+                    <rect x="17" y="3" width="4" height="18" rx="1" fill="#F2C811"/>
+                </svg>
+            </div>
+            <div class="pbi-title-group">
+                <h1>GamePulse — Power BI Analytics Report</h1>
+                <span class="pbi-subtitle">WordQuest Mobile Gaming Intelligence | Dataset: 75,000 Players</span>
+            </div>
+        </div>
+
+        <div class="pbi-header-actions">
+            <div class="pbi-status-badge">
+                <span class="status-dot green"></span> Star Schema Live
+            </div>
+            <button class="btn-dax" onclick="openDaxModal('Executive Overview')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                DAX Measure Library
+            </button>
+        </div>
+    </header>
+
+    <!-- Power BI Page Navigation Tabs -->
+    <nav class="pbi-tabs-bar">
+        <button class="tab-btn active" onclick="switchPage('page-executive', event)">1. Executive Overview</button>
+        <button class="tab-btn" onclick="switchPage('page-acquisition', event)">2. Acquisition & Retention</button>
+        <button class="tab-btn" onclick="switchPage('page-funnel', event)">3. Funnel & Level Friction</button>
+        <button class="tab-btn" onclick="switchPage('page-monetization', event)">4. Monetization & LTV</button>
+        <button class="tab-btn" onclick="switchPage('page-abtesting', event)">5. Onboarding A/B Test</button>
+        <button class="tab-btn" onclick="switchPage('page-segmentation', event)">6. Player Segments</button>
+    </nav>
+
+    <!-- Main Power BI Canvas Container -->
+    <main class="pbi-canvas">
+        
+        <!-- PAGE 1: EXECUTIVE OVERVIEW -->
+        <section id="page-executive" class="pbi-page active">
+            <!-- KPI Cards Grid -->
+            <div class="kpi-grid">
+                <div class="kpi-card" onclick="openDaxModal('DAU')">
+                    <div class="kpi-label">DAU (Daily Active Users)</div>
+                    <div class="kpi-value">9,968</div>
+                    <div class="kpi-trend neutral">Avg Daily Activity</div>
+                    <div class="kpi-dax-hint">DAX: [DAU]</div>
+                </div>
+
+                <div class="kpi-card" onclick="openDaxModal('MAU')">
+                    <div class="kpi-label">MAU (Monthly Active)</div>
+                    <div class="kpi-value">45,388</div>
+                    <div class="kpi-trend up">Peak March Cohort</div>
+                    <div class="kpi-dax-hint">DAX: [MAU]</div>
+                </div>
+
+                <div class="kpi-card highlight-warning" onclick="openDaxModal('Stickiness_Ratio_Pct')">
+                    <div class="kpi-label">Stickiness (DAU/MAU)</div>
+                    <div class="kpi-value">21.96%</div>
+                    <div class="kpi-trend down">Dropped from 27.36%</div>
+                    <div class="kpi-dax-hint">DAX: [Stickiness_Ratio_Pct]</div>
+                </div>
+
+                <div class="kpi-card" onclick="openDaxModal('Total_Revenue')">
+                    <div class="kpi-label">Blended Revenue</div>
+                    <div class="kpi-value">$104,739.73</div>
+                    <div class="kpi-trend up">IAP $64.9k | Ad $39.8k</div>
+                    <div class="kpi-dax-hint">DAX: [Total_Revenue]</div>
+                </div>
+
+                <div class="kpi-card" onclick="openDaxModal('Blended_ARPU')">
+                    <div class="kpi-label">Blended ARPU</div>
+                    <div class="kpi-value">$1.3965</div>
+                    <div class="kpi-trend neutral">$0.87 IAP + $0.53 Ad</div>
+                    <div class="kpi-dax-hint">DAX: [Blended_ARPU]</div>
+                </div>
+
+                <div class="kpi-card" onclick="openDaxModal('Payer_Conversion_Pct')">
+                    <div class="kpi-label">Payer Conversion</div>
+                    <div class="kpi-value">10.00%</div>
+                    <div class="kpi-trend up">7,500 Unique Payers</div>
+                    <div class="kpi-dax-hint">DAX: [Payer_Conversion_Pct]</div>
+                </div>
+            </div>
+
+            <!-- Visual Charts Row 1 -->
+            <div class="visuals-row">
+                <div class="pbi-visual-card col-8">
+                    <div class="visual-header">
+                        <h3>Monthly Active Users (MAU) & DAU Growth Trajectory</h3>
+                        <button class="btn-icon" onclick="openDaxModal('MAU')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="mauDauChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="pbi-visual-card col-4">
+                    <div class="visual-header">
+                        <h3>Stickiness Decay (DAU/MAU Ratio)</h3>
+                        <button class="btn-icon" onclick="openDaxModal('Stickiness_Ratio_Pct')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="stickinessChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: ACQUISITION & RETENTION QUALITY -->
+        <section id="page-acquisition" class="pbi-page">
+            <div class="slicer-bar">
+                <span class="slicer-label">Filter Channel:</span>
+                <button class="slicer-chip active" onclick="filterChannel('ALL', this)">All Channels</button>
+                <button class="slicer-chip" onclick="filterChannel('Google_Ads', this)">Google Ads</button>
+                <button class="slicer-chip" onclick="filterChannel('Meta_Ads', this)">Meta Ads</button>
+                <button class="slicer-chip" onclick="filterChannel('Organic', this)">Organic</button>
+                <button class="slicer-chip" onclick="filterChannel('Influencer', this)">Influencer</button>
+                <button class="slicer-chip" onclick="filterChannel('ASO', this)">ASO</button>
+            </div>
+
+            <div class="visuals-row">
+                <div class="pbi-visual-card col-6">
+                    <div class="visual-header">
+                        <h3>Installs Volume by Acquisition Channel</h3>
+                        <button class="btn-icon" onclick="openDaxModal('Total_Installs')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="channelInstallsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="pbi-visual-card col-6">
+                    <div class="visual-header">
+                        <h3>D7 Retention % by Acquisition Channel</h3>
+                        <button class="btn-icon" onclick="openDaxModal('D7_Retention_Pct')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="channelRetentionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pbi-visual-card full-width mt-16">
+                <div class="visual-header">
+                    <h3>Channel Performance & Quality Matrix Summary</h3>
+                    <button class="btn-icon" onclick="openDaxModal('Channel_Quality')">DAX</button>
+                </div>
+                <div class="table-container">
+                    <table class="pbi-table">
+                        <thead>
+                            <tr>
+                                <th>Acquisition Channel</th>
+                                <th>Total Installs</th>
+                                <th>Install Share %</th>
+                                <th>D1 Retention %</th>
+                                <th>D7 Retention %</th>
+                                <th>Blended ARPU</th>
+                                <th>Quality Tier</th>
+                            </tr>
+                        </thead>
+                        <tbody id="channelTableBody">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: FUNNEL & LEVEL FRICTION -->
+        <section id="page-funnel" class="pbi-page">
+            <div class="alert-banner">
+                <span class="alert-icon">⚠️</span>
+                <div>
+                    <strong>CRITICAL GAME BOTTLENECK DETECTED:</strong> Levels 8, 9, and 10 exhibit a <strong>~64.5% failure rate</strong> (compared to ~20% normal baseline), driving severe player churn before Level 10.
+                </div>
+            </div>
+
+            <div class="visuals-row">
+                <div class="pbi-visual-card col-6">
+                    <div class="visual-header">
+                        <h3>Onboarding Funnel Drop-off (Install to Level 10)</h3>
+                        <button class="btn-icon" onclick="openDaxModal('Tutorial_Completion_Pct')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="funnelChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="pbi-visual-card col-6">
+                    <div class="visual-header">
+                        <h3>Level Failure Rates (Levels 1–15 Heatmap)</h3>
+                        <button class="btn-icon" onclick="openDaxModal('Level_Failure_Rate_Pct')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="levelFrictionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: MONETIZATION & LTV -->
+        <section id="page-monetization" class="pbi-page">
+            <div class="kpi-grid four-cols">
+                <div class="kpi-card" onclick="openDaxModal('IAP_Revenue')">
+                    <div class="kpi-label">IAP Revenue</div>
+                    <div class="kpi-value">$64,917.65</div>
+                    <div class="kpi-trend up">62.0% of Total Revenue</div>
+                    <div class="kpi-dax-hint">DAX: [IAP_Revenue]</div>
+                </div>
+                <div class="kpi-card" onclick="openDaxModal('Ad_Revenue')">
+                    <div class="kpi-label">Ad Revenue</div>
+                    <div class="kpi-value">$39,822.08</div>
+                    <div class="kpi-trend up">38.0% of Total Revenue</div>
+                    <div class="kpi-dax-hint">DAX: [Ad_Revenue]</div>
+                </div>
+                <div class="kpi-card" onclick="openDaxModal('ARPPU')">
+                    <div class="kpi-label">ARPPU (Per Paying User)</div>
+                    <div class="kpi-value">$8.6557</div>
+                    <div class="kpi-trend neutral">7,500 Payers</div>
+                    <div class="kpi-dax-hint">DAX: [ARPPU]</div>
+                </div>
+                <div class="kpi-card" onclick="openDaxModal('Blended_ARPU')">
+                    <div class="kpi-label">IAP ARPU vs Ad ARPU</div>
+                    <div class="kpi-value">$0.87 / $0.53</div>
+                    <div class="kpi-trend neutral">Combined ARPU $1.40</div>
+                    <div class="kpi-dax-hint">DAX: [Blended_ARPU]</div>
+                </div>
+            </div>
+
+            <div class="visuals-row mt-16">
+                <div class="pbi-visual-card col-7">
+                    <div class="visual-header">
+                        <h3>Revenue Contribution: IAP vs Ad Revenue Mix</h3>
+                        <button class="btn-icon" onclick="openDaxModal('Total_Revenue')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="monetizationMixChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="pbi-visual-card col-5">
+                    <div class="visual-header">
+                        <h3>In-App Purchase Product Breakdown</h3>
+                        <button class="btn-icon" onclick="openDaxModal('IAP_Revenue')">DAX</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="pbi-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                    <th>Type</th>
+                                    <th>Rev Share</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Coins Small</td><td>$0.99</td><td>Consumable</td><td>18.4%</td></tr>
+                                <tr><td>Coins Medium</td><td>$2.99</td><td>Consumable</td><td>28.1%</td></tr>
+                                <tr><td>Coins Large</td><td>$4.99</td><td>Consumable</td><td>34.5%</td></tr>
+                                <tr><td>Remove Ads</td><td>$1.99</td><td>Non-Consumable</td><td>11.2%</td></tr>
+                                <tr><td>Starter Pack</td><td>$3.49</td><td>Bundle</td><td>7.8%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: ONBOARDING A/B EXPERIMENT -->
+        <section id="page-abtesting" class="pbi-page">
+            <div class="ab-card-banner">
+                <div class="ab-stat-box control" onclick="openDaxModal('Control_D7_Retention_Pct')">
+                    <div class="ab-variant-title">Control Group (Old Onboarding)</div>
+                    <div class="ab-stat-val">56.59%</div>
+                    <div class="ab-stat-sub">15,892 Users | 8,993 Retained D7</div>
+                </div>
+                <div class="ab-vs">VS</div>
+                <div class="ab-stat-box treatment" onclick="openDaxModal('Treatment_D7_Retention_Pct')">
+                    <div class="ab-variant-title">Treatment Group (Onboarding v2)</div>
+                    <div class="ab-stat-val">64.28%</div>
+                    <div class="ab-stat-sub">15,822 Users | 10,171 Retained D7</div>
+                </div>
+                <div class="ab-lift-box" onclick="openDaxModal('AB_D7_Retention_Lift')">
+                    <div class="lift-title">STATISTICAL WIN 🚀</div>
+                    <div class="lift-val">+7.70%</div>
+                    <div class="lift-sub">Absolute Retention Lift (p &lt; 0.0001)</div>
+                </div>
+            </div>
+
+            <div class="visuals-row mt-16">
+                <div class="pbi-visual-card col-7">
+                    <div class="visual-header">
+                        <h3>D7 Retention Comparison: Control vs Treatment</h3>
+                        <button class="btn-icon" onclick="openDaxModal('AB_D7_Retention_Lift')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="abTestChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="pbi-visual-card col-5">
+                    <div class="visual-header">
+                        <h3>A/B Experiment Summary & Recommendation</h3>
+                    </div>
+                    <div class="insight-box">
+                        <p><strong>Hypothesis:</strong> Interactive onboarding (`onboarding_v2`) reduces friction during initial gameplay, improving D7 retention.</p>
+                        <p><strong>Results:</strong> Treatment variant increased D7 retention from 56.59% to 64.28% (+7.7 percentage points, a 13.6% relative improvement).</p>
+                        <p><strong>Z-Score Significance:</strong> Z = 13.88, p-value &lt; 0.0001. Null hypothesis rejected with 99.99% confidence.</p>
+                        <div class="recommendation-badge green">
+                            ✅ VERDICT: Roll out Onboarding v2 to 100% of global players immediately.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 6: PLAYER SEGMENTS -->
+        <section id="page-segmentation" class="pbi-page">
+            <div class="visuals-row">
+                <div class="pbi-visual-card col-5">
+                    <div class="visual-header">
+                        <h3>Player Segment Share (User Distribution)</h3>
+                        <button class="btn-icon" onclick="openDaxModal('Player_Segment')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="segmentPieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="pbi-visual-card col-7">
+                    <div class="visual-header">
+                        <h3>Average Revenue Per User (ARPU) by Segment</h3>
+                        <button class="btn-icon" onclick="openDaxModal('Player_Segment')">DAX</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="segmentArpuChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pbi-visual-card full-width mt-16">
+                <div class="visual-header">
+                    <h3>RFM Behavioral Player Segments Overview</h3>
+                    <button class="btn-icon" onclick="openDaxModal('Player_Segment')">DAX</button>
+                </div>
+                <div class="table-container">
+                    <table class="pbi-table">
+                        <thead>
+                            <tr>
+                                <th>Segment</th>
+                                <th>User Count</th>
+                                <th>User Share %</th>
+                                <th>Total Revenue</th>
+                                <th>Avg Rev / User (ARPU)</th>
+                                <th>Strategic Action Required</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge champion">Champion (Whale)</span></td>
+                                <td>2,286</td>
+                                <td>3.05%</td>
+                                <td>$725,912.50</td>
+                                <td><strong>$317.55</strong></td>
+                                <td>VIP customer support, exclusive content packs & live events.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge engaged">Engaged Non-Payer</span></td>
+                                <td>25,352</td>
+                                <td>33.80%</td>
+                                <td>$11,425.32</td>
+                                <td>$0.45</td>
+                                <td>Target with $0.99 starter pack conversion offers & rewarded video ads.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge atrisk">At-Risk</span></td>
+                                <td>42,855</td>
+                                <td>57.14%</td>
+                                <td>$1,324,493.97</td>
+                                <td>$30.91</td>
+                                <td>Automated re-engagement push notifications & win-back bonuses.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge casual">Casual / Other</span></td>
+                                <td>4,507</td>
+                                <td>6.01%</td>
+                                <td>$254,843.84</td>
+                                <td>$56.54</td>
+                                <td>Optimize banner and interstitial ad frequency capping.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Power BI DAX Inspector Modal -->
+    <div id="daxModal" class="modal-overlay" onclick="closeDaxModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div>
+                    <h3 id="daxModalTitle">DAX Measure Inspector</h3>
+                    <span class="modal-subtitle">Power BI VertiPaq Measure Engine</span>
+                </div>
+                <button class="modal-close" onclick="closeDaxModal()">&times;</button>
+            </div>
+
+            <div class="modal-controls">
+                <label for="daxMeasureSelect">Select DAX Measure:</label>
+                <select id="daxMeasureSelect" class="dax-select" onchange="openDaxModal(this.value)">
+                    <!-- Options populated dynamically -->
+                </select>
+                <button class="btn-copy-dax" onclick="copyDaxCode()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    Copy DAX
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="dax-code-label">Power BI DAX Expression:</div>
+                <pre><code id="daxCodeSnippet" class="dax-code">-- DAX Measure code will appear here</code></pre>
+                <div class="dax-explanation" id="daxExplanation">
+                    Explanation of the VertiPaq calculation.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Copy -->
+    <div id="toastNotification" class="toast">Copied to Clipboard!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
