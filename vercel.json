@@ -1,12 +1,9 @@
 {
-  "version": 2,
-  "buildCommand": null,
-  "outputDirectory": "dashboard",
   "cleanUrls": true,
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/$1"
+      "destination": "/dashboard/$1"
     }
   ]
 }
