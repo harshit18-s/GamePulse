@@ -6,13 +6,11 @@ __pycache__/
 env/
 venv/
 
-# Large SQLite & raw uncompressed CSV files (>50MB)
+# Datasets & Database (reproducible via scripts/generate_data.py & scripts/export_powerbi_data.py)
 *.db
 *.sqlite3
-data/raw/ad_revenue.csv
-data/raw/events.csv
-data/processed/fact_ad_revenue.csv
-data/processed/fact_events.csv
+data/
+*.zip
 
 # IDE & OS files
 .DS_Store
